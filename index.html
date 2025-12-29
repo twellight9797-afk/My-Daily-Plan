@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>၂၀၂၆ နေ့စဉ်မှတ်တမ်း (Pink Edition)</title>
+    <style>
+        :root { --bg: #fff1f2; --card: #ffffff; --primary: #f43f5e; --text: #4c0519; --warning: #e11d48; }
+        body { font-family: sans-serif; background-color: var(--bg); color: var(--text); padding: 15px; margin: 0; }
+        .container { max-width: 450px; margin: auto; background: var(--card); padding: 20px; border-radius: 25px; box-shadow: 0 10px 25px rgba(244, 63, 94, 0.1); border: 2px solid #fecdd3; }
+        h2 { color: var(--primary); text-align: center; margin-bottom: 5px; }
+        .date-box { text-align: center; color: #fb7185; margin-bottom: 20px; font-weight: bold; }
+        .section-title { font-weight: bold; color: var(--primary); border-bottom: 2px solid #ffe4e6; padding-bottom: 5px; margin: 15px 0; display: block; }
+        .task-item { background: #fffafb; padding: 12px; border-radius: 15px; margin-bottom: 10px; border: 1px solid #ffe4e6; }
+        .task-row { display: flex; align-items: center; }
+        input[type="checkbox"] { width: 22px; height: 22px; margin-right: 12px; accent-color: var(--primary); }
+        .time { font-size: 0.85rem; color: var(--primary); font-weight: bold; min-width: 90px; }
+        .text { font-size: 0.95rem; font-weight: 500; }
+        .consequence { font-size: 0.75rem; color: var(--warning); margin-left: 34px; margin-top: 5px; display: block; font-style: italic; opacity: 0.8; }
+        .exercise-highlight { border: 2px solid #fb7185; background: #fff1f2; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>💖 My Daily Plan</h2>
+    <div id="dateDisplay" class="date-box"></div>
+
+    <span class="section-title">🌅 မနက်ပိုင်း အစီအစဉ်</span>
+    <div id="morningTasks"></div>
+
+    <span class="section-title">🌙 ညနေ/ညပိုင်း အစီအစဉ်</span>
+    <div id="eveningTasks"></div>
+</div>
+
+<script>
+    const morningList = [
+        { t: "06:30", s: "အိပ်ရာထ + Exercise (30 min)", c: "လေ့ကျင့်ခန်းမလုပ်ရင် ကိုယ်ခန္ဓာမလန်းဆန်းဘူးနော်။" },
+        { t: "06:45", s: "အမေ့ကို အလုပ်ပို့ခြင်း", c: "အမေ့ကို ဂရုစိုက်ဖို့ မမေ့ပါနဲ့။" },
+        { t: "07:20 ထိ", s: "အလုပ်သွားဖို့ ပြင်ဆင်ခြင်း", c: "နောက်ကျရင် အလုပ်မှာ အဆင်မပြေဖြစ်မယ်။" },
+        { t: "07:50 ထိ", s: "ကောင်လေးနဲ့ ဖုန်းပြောခြင်း", c: "အချစ်ရေးအတွက် အချိန်ပေးဖို့ လိုအပ်ပါတယ်။" }
+    ];
+
+    const eveningList = [
+        { t: "18:00 - 20:00", s: "စက်ချုပ်ခြင်း (အလုပ်လုပ်)", c: "အလုပ်ကို ကြိုးစားမှ ပန်းတိုင်ရောက်မှာပါ။" },
+        { t: "20:00 - 21:00", s: "Exercise လုပ်ခြင်း", c: "ကျန်းမာမှ အလုပ်တွေ ဆက်လုပ်နိုင်မှာ။" },
+        { t: "21:00 - 22:00", s: "အကျိုးရှိမည့် တစ်ခုခုလုပ်", c: "ကိုယ့်ကိုယ်ကိုယ် တိုးတက်အောင် လုပ်ပါ။" },
+        { t: "22:00 - 22:30", s: "ကောင်လေးနဲ့ဖုန်းပြော + အိပ်", c: "ကောင်းကောင်းအိပ်မှ နောက်နေ့အတွက် အားရှိမယ်။" }
+    ];
+
+    function init() {
+        const now = new Date();
+        document.getElementById('dateDisplay').innerText = now.toLocaleDateString('my-MM', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        renderTasks('morningTasks', morningList);
+        renderTasks('eveningTasks', eveningList);
+    }
+
+    function renderTasks(id, list) {
+        const el = document.getElementById(id);
+        const dayKey = new Date().toDateString();
+        list.forEach((item, i) => {
+            const taskId = `${id}-${i}-${dayKey}`;
+            const done = localStorage.getItem(taskId) === 'true';
+            const isEx = item.s.includes("Exercise");
+            el.innerHTML += `
+                <div class="task-item ${isEx ? 'exercise-highlight' : ''}">
+                    <div class="task-row">
+                        <input type="checkbox" ${done ? 'checked' : ''} onchange="localStorage.setItem('${taskId}', this.checked)">
+                        <span class="time">${item.t}</span>
+                        <span class="text">${item.s}</span>
+                    </div>
+                    <span class="consequence">⚠️ မလုပ်ဖြစ်ရင်: ${item.c}</span>
+                </div>`;
+        });
+    }
+    init();
+</script>
+</body>
+</html>
